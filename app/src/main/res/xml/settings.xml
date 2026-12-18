@@ -6,6 +6,9 @@
         <kittoku.osc.preference.custom.SSLDoVerifyPreference android:key="SSL_DO_VERIFY"/>
         <kittoku.osc.preference.custom.SSLDoSpecifyCertPreference android:key="SSL_DO_SPECIFY_CERT"/>
         <kittoku.osc.preference.custom.SSLCertDirPreference android:key="SSL_CERT_DIR"/>
+        <kittoku.osc.preference.custom.SSLDoEnableMtlsPreference android:key="SSL_DO_ENABLE_MTLS"/>
+        <kittoku.osc.preference.custom.SSLMTLSCertUriPreference android:key="SSL_MTLS_CERT_URI"/>
+        <kittoku.osc.preference.custom.SSLMTLSPasswordPreference android:key="SSL_MTLS_PASSWORD"/>
         <kittoku.osc.preference.custom.SSLDoSelectSuitesPreference android:key="SSL_DO_SELECT_SUITES"/>
         <kittoku.osc.preference.custom.SSLSuitesPreference android:key="SSL_SUITES"/>
         <kittoku.osc.preference.custom.SSLDoUseCustomSNIPreference android:key="SSL_DO_USE_CUSTOM_SNI"/>

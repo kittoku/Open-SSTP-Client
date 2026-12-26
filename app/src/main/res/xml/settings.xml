@@ -10,6 +10,9 @@
         <kittoku.osc.preference.custom.SSLSuitesPreference android:key="SSL_SUITES"/>
         <kittoku.osc.preference.custom.SSLDoUseCustomSNIPreference android:key="SSL_DO_USE_CUSTOM_SNI"/>
         <kittoku.osc.preference.custom.SSLCustomSNIHostnamePreference android:key="SSL_CUSTOM_SNI"/>
+        <kittoku.osc.preference.custom.SSLDoEnableMtlsPreference android:key="SSL_DO_ENABLE_MTLS"/>
+        <kittoku.osc.preference.custom.SSLMTLSCertUriPreference android:key="SSL_MTLS_CERT_URI"/>
+        <kittoku.osc.preference.custom.SSLMTLSPasswordPreference android:key="SSL_MTLS_PASSWORD"/>
     </PreferenceCategory>
 
     <PreferenceCategory android:title="HTTP Proxy">

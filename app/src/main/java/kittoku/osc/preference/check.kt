@@ -35,6 +35,10 @@ internal fun checkPreferences(prefs: SharedPreferences): String? {
 
     if (doSpecifyCerts && certDir == null) return "No certificates directory was selected"
 
+    val doEnableMtls = getBooleanPrefValue(OscPrefKey.SSL_DO_ENABLE_MTLS, prefs)
+    val mtlsCertUri = getURIPrefValue(OscPrefKey.SSL_MTLS_CERT_URI, prefs)
+    if (doEnableMtls && mtlsCertUri == null) return "No client certificate (.p12/.pfx) was selected"
+
     val doSelectSuites = getBooleanPrefValue(OscPrefKey.SSL_DO_SELECT_SUITES, prefs)
     val suites = getSetPrefValue(OscPrefKey.SSL_SUITES, prefs)
     if (doSelectSuites && suites.isEmpty()) return "No cipher suite was selected"

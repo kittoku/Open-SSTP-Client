@@ -127,11 +127,30 @@ internal class SSLTerminal(private val bridge: SharedBridge) {
     }
 
     private suspend fun establishSSL(): Boolean {
-        val sslContext = if (getBooleanPrefValue(OscPrefKey.SSL_DO_SPECIFY_CERT, bridge.prefs)) {
-            val managers = createTrustManagers() ?: return false
+        val doEnableMtls = getBooleanPrefValue(OscPrefKey.SSL_DO_ENABLE_MTLS, bridge.prefs)
+        val doSpecifyCert = getBooleanPrefValue(OscPrefKey.SSL_DO_SPECIFY_CERT, bridge.prefs)
 
+        val keyManagers = if (doEnableMtls) {
+            val certUri = getURIPrefValue(OscPrefKey.SSL_MTLS_CERT_URI, bridge.prefs)
+            if (certUri == null) {
+                bridge.controlMailbox.send(ControlMessage(Where.SSL, Result.ERR_PARSING_FAILED))
+                return false
+            }
+
+            val password = getStringPrefValue(OscPrefKey.SSL_MTLS_PASSWORD, bridge.prefs)
+            MtlsKeyManagerFactory.createKeyManagers(bridge.service, certUri, password) ?: run {
+                bridge.controlMailbox.send(ControlMessage(Where.SSL, Result.ERR_PARSING_FAILED))
+                return false
+            }
+        } else null
+
+        val trustManagers = if (doSpecifyCert) {
+            createTrustManagers() ?: return false
+        } else null
+
+        val sslContext = if (keyManagers != null || trustManagers != null) {
             SSLContext.getInstance(selectedVersion).also {
-                it.init(null, managers, null)
+                it.init(keyManagers, trustManagers, null)
             }
         } else {
             SSLContext.getDefault()

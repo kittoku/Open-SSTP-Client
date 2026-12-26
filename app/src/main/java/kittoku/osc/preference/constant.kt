@@ -17,6 +17,9 @@ internal enum class OscPrefKey {
     SSL_DO_VERIFY,
     SSL_DO_SPECIFY_CERT,
     SSL_CERT_DIR,
+    SSL_DO_ENABLE_MTLS,
+    SSL_MTLS_CERT_URI,
+    SSL_MTLS_PASSWORD,
     SSL_DO_SELECT_SUITES,
     SSL_SUITES,
     SSL_DO_USE_CUSTOM_SNI,
@@ -59,6 +62,7 @@ internal val DEFAULT_BOOLEAN_MAP = mapOf(
     OscPrefKey.HOME_CONNECTOR to false,
     OscPrefKey.SSL_DO_VERIFY to true,
     OscPrefKey.SSL_DO_SPECIFY_CERT to false,
+    OscPrefKey.SSL_DO_ENABLE_MTLS to false,
     OscPrefKey.SSL_DO_SELECT_SUITES to false,
     OscPrefKey.SSL_DO_USE_CUSTOM_SNI to false,
     OscPrefKey.PROXY_DO_USE_PROXY to false,
@@ -98,6 +102,7 @@ internal val DEFAULT_STRING_MAP = mapOf(
     OscPrefKey.HOME_STATUS to EMPTY_TEXT,
     OscPrefKey.SSL_VERSION to "DEFAULT",
     OscPrefKey.SSL_CUSTOM_SNI to EMPTY_TEXT,
+    OscPrefKey.SSL_MTLS_PASSWORD to EMPTY_TEXT,
     OscPrefKey.PROXY_HOSTNAME to EMPTY_TEXT,
     OscPrefKey.PROXY_USERNAME to EMPTY_TEXT,
     OscPrefKey.PROXY_PASSWORD to EMPTY_TEXT,
@@ -121,6 +126,7 @@ internal val DEFAULT_SET_MAP = mapOf(
 
 internal val DEFAULT_URI_MAP = mapOf<OscPrefKey, Uri?>(
     OscPrefKey.SSL_CERT_DIR to null,
+    OscPrefKey.SSL_MTLS_CERT_URI to null,
     OscPrefKey.LOG_DIR to null,
 )
 
